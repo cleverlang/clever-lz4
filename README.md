@@ -1,6 +1,6 @@
 # clever-lz4
 
-LZ4 in [Clever](../cleverlang): the block format and the frame format (v1.6.4), both
+LZ4 in [Clever](https://github.com/cleverlang/cleverlang): the block format and the frame format (v1.6.4), both
 directions, with no `unsafe`, compiled to one C file with a plain C ABI (`clever c`) and
 to WebAssembly (`clever wasm --direct`, Clever's verified emitter, or through LLVM).
 
@@ -94,6 +94,21 @@ memory; a `&Bytes` parameter is an (i32 pointer, i64 length) pair into that memo
 
 ## Build
 
+Install [CleverLang 0.2.3](https://github.com/cleverlang/cleverlang/releases/tag/v0.2.3).
+Run the following from the repository root with `clever` on PATH, or set
+`CLEVER_BIN` to its absolute path.
+
+```sh
+tools/dist.sh out/rebuild
+```
+
+This creates a C implementation, its header and a WebAssembly module in
+`out/rebuild/`. The [benchmark report](BENCHMARKS.md) and [raw logs](bench/results)
+describe the original measured build. Rebuilding with another compiler can
+change performance.
+
+To select individual outputs use the commands below.
+
 ```sh
 tools/clever.sh c src/api.clvr --require-noabort -o clever_lz4.c   # C
 tools/clever.sh header src/api.clvr -o clever_lz4.h
@@ -165,3 +180,7 @@ a win is more than 5% faster, a loss more than 5% slower):
   on 32 (`--direct` `json-1m` decompression reaches **16.7 GB/s**, LLVM **22.6 GB/s**).
 
 `bench/run.sh` reproduces the run under the host lock; `bench/report.py` makes the tables.
+
+## License
+
+[Apache 2.0 with LLVM Exceptions](LICENSE). See [NOTICE](NOTICE).
